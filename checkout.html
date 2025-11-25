@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Pedido - Checkout Rápido</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ig-primary: #E4405F;
+            --ig-gradient-start: #F58529;
+            --ig-gradient-mid: #DD2A7B;
+            --ig-gradient-end: #8134AF;
+            --ig-blue: #0095F6;
+            --bg-main: #FAFAFA;
+            --bg-card: #FFFFFF;
+            --text-primary: #262626;
+            --text-secondary: #8E8E8E;
+            --border: #DBDBDB;
+            --success: #0095F6;
+            --shadow: rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #FEDA75 0%, #FA7E1E 20%, #D62976 40%, #962FBF 60%, #4F5BD5 80%);
+            opacity: 0.03;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .checkout-card {
+            background: var(--bg-card);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 12px var(--shadow);
+            border: 1px solid var(--border);
+            animation: fadeInScale 0.4s ease-out;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--ig-gradient-start), var(--ig-gradient-mid), var(--ig-gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.5px;
+        }
+
+        .header-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 400;
+        }
+
+        .product-section {
+            background: linear-gradient(135deg, rgba(245, 133, 41, 0.05), rgba(221, 42, 123, 0.05));
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(219, 219, 219, 0.8);
+        }
+
+        .product-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.3px;
+        }
+
+        .product-price {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--ig-gradient-start), var(--ig-gradient-mid));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: baseline;
+        }
+
+        .product-price .currency {
+            font-size: 1rem;
+            margin-right: 0.25rem;
+            font-weight: 600;
+        }
+
+        .form-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            letter-spacing: -0.2px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 3px;
+            height: 18px;
+            background: linear-gradient(180deg, var(--ig-gradient-start), var(--ig-gradient-mid));
+            margin-right: 0.5rem;
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.4rem;
+            font-size: 0.875rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem 0.875rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            transition: all 0.2s ease;
+            background: var(--bg-card);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--text-primary);
+            background: white;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+            font-family: inherit;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .payment-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+        }
+
+        .payment-option {
+            position: relative;
+        }
+
+        .payment-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .payment-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: var(--bg-card);
+        }
+
+        .payment-label:hover {
+            border-color: var(--text-primary);
+            background: white;
+        }
+
+        .payment-option input[type="radio"]:checked + .payment-label {
+            border-color: var(--ig-blue);
+            background: rgba(0, 149, 246, 0.05);
+            border-width: 2px;
+        }
+
+        .payment-icon {
+            font-size: 1.75rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .payment-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.875rem;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 0.875rem;
+            background: var(--ig-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 1.5rem;
+        }
+
+        .btn-submit:hover {
+            background: #0082d4;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        .security-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background: rgba(0, 149, 246, 0.05);
+            border-radius: 6px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .security-icon {
+            color: var(--ig-blue);
+            font-size: 1rem;
+        }
+
+        .success-screen {
+            display: none;
+            text-align: center;
+            animation: fadeInScale 0.4s ease-out;
+        }
+
+        .success-screen.show {
+            display: block;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: bounce 0.5s ease-out;
+        }
+
+        .success-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--ig-blue);
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.3px;
+        }
+
+        .success-message {
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.25rem;
+            line-height: 1.6;
+        }
+
+        .order-id {
+            display: inline-block;
+            padding: 0.625rem 1.25rem;
+            background: rgba(0, 149, 246, 0.1);
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            color: var(--ig-blue);
+            font-size: 0.9375rem;
+            margin-top: 0.75rem;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @media (max-width: 640px) {
+            .checkout-card {
+                padding: 1.5rem;
+            }
+
+            .product-name {
+                font-size: 1.5rem;
+            }
+
+            .product-price {
+                font-size: 2rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .error-message {
+            background: rgba(231, 76, 60, 0.1);
+            border: 2px solid #e74c3c;
+            color: #c0392b;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="checkout-card">
+            <div id="checkoutForm">
+                <div class="header">
+                    <div class="logo">✨ Checkout Rápido</div>
+                    <div class="header-subtitle">Complete seu pedido</div>
+                </div>
+
+                <div id="errorSection" style="display: none;" class="error-message">
+                    Link inválido ou expirado
+                </div>
+
+                <div class="product-section">
+                    <div class="product-label">Você está comprando</div>
+                    <div id="productName" class="product-name">Carregando...</div>
+                    <div id="productPrice" class="product-price">
+                        <span class="currency">R$</span>
+                        <span>0,00</span>
+                    </div>
+                </div>
+
+                <form id="orderForm">
+                    <div class="form-section">
+                        <h3 class="section-title">📋 Seus Dados</h3>
+                        
+                        <div class="form-group">
+                            <label for="customerName">Nome Completo</label>
+                            <input 
+                                type="text" 
+                                id="customerName" 
+                                placeholder="João Silva"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customerPhone">WhatsApp (com DDD)</label>
+                            <input 
+                                type="tel" 
+                                id="customerPhone" 
+                                placeholder="75999999999"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title">📍 Endereço de Entrega</h3>
+                        
+                        <div class="form-group">
+                            <label for="address">Endereço Completo</label>
+                            <textarea 
+                                id="address" 
+                                placeholder="Ex: Rua Doutor Elpidio Nova 670, São João, Feira de Santana - BA"
+                                required
+                                rows="3"
+                            ></textarea>
+                            <small style="color: var(--text-secondary); font-size: 0.75rem; display: block; margin-top: 0.25rem;">
+                                Digite seu endereço completo com rua, número, bairro e cidade
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title">💳 Forma de Pagamento</h3>
+                        
+                        <div class="payment-options">
+                            <div class="payment-option">
+                                <input type="radio" id="pix" name="payment" value="PIX" required>
+                                <label for="pix" class="payment-label">
+                                    <div class="payment-icon">📱</div>
+                                    <div class="payment-name">PIX</div>
+                                </label>
+                            </div>
+
+                            <div class="payment-option">
+                                <input type="radio" id="card" name="payment" value="Cartão" required>
+                                <label for="card" class="payment-label">
+                                    <div class="payment-icon">💳</div>
+                                    <div class="payment-name">Cartão</div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        Finalizar Pedido
+                    </button>
+
+                    <div class="security-badge">
+                        <span class="security-icon">🔒</span>
+                        <span>Seus dados estão protegidos</span>
+                    </div>
+                </form>
+            </div>
+
+            <div id="successScreen" class="success-screen">
+                <div class="success-icon">✓</div>
+                <h2 class="success-title">Pedido Enviado!</h2>
+                <p class="success-message">
+                    Seu pedido foi enviado com sucesso!<br>
+                    O vendedor entrará em contato pelo WhatsApp<br>
+                    para confirmar o pagamento e a entrega.
+                </p>
+                <div class="order-id" id="displayOrderId">PEDIDO #000000</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Funções para cookies
+        function setCookie(name, value, days = 365) {
+            const date = new Date();
+            date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+            const expires = "expires=" + date.toUTCString();
+            document.cookie = name + "=" + encodeURIComponent(value) + ";" + expires + ";path=/";
+        }
+
+        function getCookie(name) {
+            const nameEQ = name + "=";
+            const ca = document.cookie.split(';');
+            for(let i = 0; i < ca.length; i++) {
+                let c = ca[i];
+                while (c.charAt(0) == ' ') c = c.substring(1, c.length);
+                if (c.indexOf(nameEQ) == 0) return decodeURIComponent(c.substring(nameEQ.length, c.length));
+            }
+            return null;
+        }
+
+        // Carregar dados salvos quando a página carregar
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedName = getCookie('customer_name');
+            const savedPhone = getCookie('customer_phone');
+            const savedAddress = getCookie('customer_address');
+
+            if (savedName) document.getElementById('customerName').value = savedName;
+            if (savedPhone) document.getElementById('customerPhone').value = savedPhone;
+            if (savedAddress) document.getElementById('address').value = savedAddress;
+        });
+
+        // Obter parâmetros da URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderId = urlParams.get('id');
+
+        let checkoutData = null;
+
+        // Carregar dados do checkout
+        if (orderId) {
+            const stored = localStorage.getItem(orderId);
+            if (stored) {
+                checkoutData = JSON.parse(stored);
+                document.getElementById('productName').textContent = checkoutData.product;
+                document.getElementById('productPrice').innerHTML = `
+                    <span class="currency">R$</span>
+                    <span>${checkoutData.price}</span>
+                `;
+            } else {
+                document.getElementById('errorSection').style.display = 'block';
+            }
+        } else {
+            document.getElementById('errorSection').style.display = 'block';
+        }
+
+        // Máscara de telefone
+        document.getElementById('customerPhone').addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\D/g, '');
+            e.target.value = value;
+        });
+
+        // Enviar pedido
+        document.getElementById('orderForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!checkoutData) {
+                alert('Erro: dados do checkout não encontrados');
+                return;
+            }
+
+            // Coletar dados do formulário
+            const customerName = document.getElementById('customerName').value;
+            const customerPhone = document.getElementById('customerPhone').value;
+            const fullAddress = document.getElementById('address').value;
+
+            // Salvar dados em cookies para próximas compras
+            setCookie('customer_name', customerName);
+            setCookie('customer_phone', customerPhone);
+            setCookie('customer_address', fullAddress);
+
+            const orderData = {
+                orderId: orderId,
+                product: checkoutData.product,
+                price: checkoutData.price,
+                customer: {
+                    name: customerName,
+                    phone: customerPhone,
+                },
+                address: fullAddress,
+                payment: document.querySelector('input[name="payment"]:checked').value,
+                timestamp: new Date().toLocaleString('pt-BR')
+            };
+
+            // Mensagem para WhatsApp
+            const whatsappMessage = `
+🛍️ *NOVO PEDIDO - ${orderId}*
+
+📦 *Produto:* ${orderData.product}
+💰 *Valor:* R$ ${orderData.price}
+
+👤 *Cliente:*
+Nome: ${orderData.customer.name}
+WhatsApp: ${orderData.customer.phone}
+
+📍 *Endereço:*
+${orderData.address}
+
+💳 *Pagamento:* ${orderData.payment}
+
+⏰ *Horário:* ${orderData.timestamp}
+            `.trim();
+
+            // Enviar para WhatsApp
+            const whatsappUrl = `https://wa.me/${checkoutData.storePhone}?text=${encodeURIComponent(whatsappMessage)}`;
+            window.open(whatsappUrl, '_blank');
+
+            // Enviar dados para impressão (API local)
+            try {
+                await fetch('http://localhost:3000/print', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(orderData)
+                });
+            } catch (error) {
+                console.log('Serviço de impressão não disponível:', error);
+            }
+
+            // Exibir tela de sucesso
+            document.getElementById('checkoutForm').style.display = 'none';
+            document.getElementById('successScreen').classList.add('show');
+            document.getElementById('displayOrderId').textContent = `PEDIDO #${orderId}`;
+        });
+    </script>
+</body>
+</html>

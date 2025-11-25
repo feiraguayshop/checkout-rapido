@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout Rápido - Painel do Lojista</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ig-primary: #E4405F;
+            --ig-gradient-start: #F58529;
+            --ig-gradient-mid: #DD2A7B;
+            --ig-gradient-end: #8134AF;
+            --ig-blue: #0095F6;
+            --bg-main: #FAFAFA;
+            --bg-card: #FFFFFF;
+            --text-primary: #262626;
+            --text-secondary: #8E8E8E;
+            --border: #DBDBDB;
+            --success: #0095F6;
+            --shadow: rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* Background decorativo */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #FEDA75 0%, #FA7E1E 20%, #D62976 40%, #962FBF 60%, #4F5BD5 80%);
+            opacity: 0.03;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -30%;
+            right: -15%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(228, 64, 95, 0.03) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            animation: fadeInDown 0.5s ease-out;
+        }
+
+        h1 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--ig-gradient-start), var(--ig-gradient-mid), var(--ig-gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .main-card {
+            background: var(--bg-card);
+            border-radius: 8px;
+            padding: 2.5rem;
+            box-shadow: 0 2px 12px var(--shadow);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.5s ease-out 0.1s backwards;
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+        }
+
+        .main-card:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.75rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .icon-circle {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--ig-gradient-start), var(--ig-gradient-mid));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.4rem;
+            font-size: 0.875rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.75rem 0.875rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            transition: all 0.2s ease;
+            background: var(--bg-card);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--text-primary);
+            background: white;
+        }
+
+        input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 1rem;
+            background: var(--ig-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transition: left 0.4s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #0082d4;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:disabled {
+            background: #DBDBDB;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result-section {
+            display: none;
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(0, 149, 246, 0.05);
+            border-radius: 8px;
+            border: 1px solid rgba(0, 149, 246, 0.2);
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .result-section.show {
+            display: block;
+        }
+
+        .result-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--ig-blue);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            letter-spacing: -0.3px;
+        }
+
+        .result-title::before {
+            content: '✓';
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            background: var(--ig-blue);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            margin-right: 0.625rem;
+            font-size: 1rem;
+        }
+
+        .link-container {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+        }
+
+        .link-display {
+            flex: 1;
+            padding: 0.875rem;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8125rem;
+            word-break: break-all;
+            color: var(--text-primary);
+        }
+
+        .btn-copy {
+            padding: 0.875rem 1.5rem;
+            background: var(--ig-blue);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            font-size: 0.875rem;
+        }
+
+        .btn-copy:hover {
+            background: #0082d4;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin-top: 2.5rem;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            padding: 1.75rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+            animation: fadeInUp 0.5s ease-out backwards;
+        }
+
+        .info-card:nth-child(1) { animation-delay: 0.2s; }
+        .info-card:nth-child(2) { animation-delay: 0.3s; }
+        .info-card:nth-child(3) { animation-delay: 0.4s; }
+
+        .info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .info-card-icon {
+            font-size: 2.25rem;
+            margin-bottom: 0.875rem;
+        }
+
+        .info-card h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.3px;
+        }
+
+        .info-card p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .main-card {
+                padding: 2rem;
+            }
+
+            .link-container {
+                flex-direction: column;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--text-primary);
+            color: white;
+            padding: 0.875rem 1.25rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+            display: none;
+            animation: slideInRight 0.3s ease-out;
+            z-index: 1000;
+            font-size: 0.875rem;
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✨ Checkout Rápido</h1>
+            <p class="subtitle">Crie links de pagamento em segundos</p>
+        </header>
+
+        <div class="main-card">
+            <div class="card-header">
+                <div class="icon-circle">🛍️</div>
+                <h2 class="card-title">Criar Novo Checkout</h2>
+            </div>
+
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label for="productName">Nome do Produto</label>
+                    <input 
+                        type="text" 
+                        id="productName" 
+                        placeholder="Ex: Tênis Nike Air Max"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="productPrice">Valor (R$)</label>
+                    <input 
+                        type="text" 
+                        id="productPrice" 
+                        placeholder="0,00"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="storePhone">Seu WhatsApp (com DDD)</label>
+                    <input 
+                        type="tel" 
+                        id="storePhone" 
+                        placeholder="75999999999"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    Gerar Link de Checkout
+                </button>
+            </form>
+
+            <div id="resultSection" class="result-section">
+                <h3 class="result-title">Link Gerado com Sucesso!</h3>
+                <p style="margin-bottom: 1rem; color: var(--text-secondary);">
+                    Envie este link para seu cliente finalizar a compra:
+                </p>
+                <div class="link-container">
+                    <div id="generatedLink" class="link-display"></div>
+                    <button id="copyBtn" class="btn-copy">📋 Copiar</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-card-icon">⚡</div>
+                <h3>Rápido e Simples</h3>
+                <p>Crie links de checkout em segundos, sem burocracia ou cadastros complexos.</p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-icon">📱</div>
+                <h3>WhatsApp Integrado</h3>
+                <p>Receba todos os pedidos automaticamente no seu WhatsApp com dados organizados.</p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-icon">🖨️</div>
+                <h3>Impressão Automática</h3>
+                <p>Comprovantes impressos automaticamente na sua impressora térmica.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Máscara de preço
+        const priceInput = document.getElementById('productPrice');
+        priceInput.addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\D/g, '');
+            value = (value / 100).toFixed(2);
+            e.target.value = value.replace('.', ',');
+        });
+
+        // Máscara de telefone
+        const phoneInput = document.getElementById('storePhone');
+        phoneInput.addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\D/g, '');
+            e.target.value = value;
+        });
+
+        // Gerar link de checkout
+        document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const productName = document.getElementById('productName').value;
+            const productPrice = document.getElementById('productPrice').value;
+            const storePhone = document.getElementById('storePhone').value;
+
+            // Gerar ID único do pedido
+            const orderId = 'CHK' + Date.now() + Math.random().toString(36).substr(2, 5).toUpperCase();
+
+            // Criar dados do checkout
+            const checkoutData = {
+                id: orderId,
+                product: productName,
+                price: productPrice,
+                storePhone: storePhone,
+                createdAt: new Date().toISOString()
+            };
+
+            // Salvar no localStorage (em produção, seria um banco de dados)
+            localStorage.setItem(orderId, JSON.stringify(checkoutData));
+
+            // Gerar URL do checkout
+            const checkoutUrl = window.location.origin + window.location.pathname.replace('index.html', '') + `checkout.html?id=${orderId}`;
+
+            // Exibir resultado
+            document.getElementById('generatedLink').textContent = checkoutUrl;
+            document.getElementById('resultSection').classList.add('show');
+
+            // Scroll suave até o resultado
+            document.getElementById('resultSection').scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'nearest' 
+            });
+
+            // Limpar formulário
+            e.target.reset();
+
+            showToast('✓ Link gerado com sucesso!');
+        });
+
+        // Copiar link
+        document.getElementById('copyBtn').addEventListener('click', () => {
+            const link = document.getElementById('generatedLink').textContent;
+            navigator.clipboard.writeText(link).then(() => {
+                showToast('✓ Link copiado para a área de transferência!');
+            });
+        });
+
+        // Toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
